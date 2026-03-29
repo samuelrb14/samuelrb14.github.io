@@ -1,315 +1,498 @@
 <!DOCTYPE html>
-<html lang="en-US">
-
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Samuel Ramos Barroso, Desarrollador Full-Stack</title>
-  <meta name="description" content="Podrás encontrar información sobre mí y mi carrera profesional." />
-  <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700,200" rel="stylesheet">
-  <link href="https://maxcdn.bootstrapcdn.com/font-awesome/latest/css/font-awesome.min.css" rel="stylesheet">
-  <link href="css/aos.css" rel="stylesheet">
-  <link href="css/bootstrap.min.css" rel="stylesheet">
-  <link href="styles/main.css" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Samuel Ramos Barroso — Staff Software Developer</title>
+  <meta name="description" content="Staff Software Developer at Enverus Ratedpower. Specialized in Java, Spring Boot, Kubernetes, and AWS cloud infrastructure.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #10b981, #3b82f6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .card-hover {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    .skill-tag {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      background: rgba(30, 41, 59, 1);
+      border: 1px solid rgba(51, 65, 85, 1);
+      color: rgb(148, 163, 184);
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+
+    .skill-tag-sm {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.2);
+      color: rgb(52, 211, 153);
+      font-size: 0.7rem;
+      font-weight: 500;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up { animation: fadeUp 0.7s ease both; }
+    .fade-up-2 { animation: fadeUp 0.7s 0.15s ease both; }
+    .fade-up-3 { animation: fadeUp 0.7s 0.3s ease both; }
+  </style>
 </head>
 
-<body id="top">
-  <header>
-    <div class="profile-page sidebar-collapse">
-      <nav class="navbar navbar-expand-lg fixed-top navbar-transparent bg-primary" color-on-scroll="400">
-        <div class="container">
-          <div class="navbar-translate"><a class="navbar-brand" href="#" rel="tooltip">Samuel</a>
-            <button class="navbar-toggler navbar-toggler" type="button" data-toggle="collapse" data-target="#navigation"
-              aria-controls="navigation" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-bar bar1"></span><span
-                class="navbar-toggler-bar bar2"></span><span class="navbar-toggler-bar bar3"></span></button>
-          </div>
-          <div class="collapse navbar-collapse justify-content-end" id="navigation">
-            <ul class="navbar-nav">
-              <li class="nav-item"><a class="nav-link smooth-scroll" href="#about">Sobre mí</a></li>
-              <li class="nav-item"><a class="nav-link smooth-scroll" href="#skill">Habilidades</a></li>
-              <li class="nav-item"><a class="nav-link smooth-scroll" href="#experience">Experiencia</a></li>
-              <li class="nav-item"><a class="nav-link smooth-scroll" href="#contact">¿Qué estoy haciendo ahora?</a></li>
-            </ul>
-          </div>
-        </div>
-      </nav>
+<body class="bg-slate-950 text-slate-100 antialiased">
+
+  <!-- NAVBAR -->
+  <nav id="navbar" class="fixed top-0 w-full z-50 transition-all duration-300">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="#" class="text-lg font-bold text-emerald-400 tracking-tight">SR</a>
+      <div class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-400">
+        <a href="#about"      class="hover:text-white transition-colors">About</a>
+        <a href="#skills"     class="hover:text-white transition-colors">Skills</a>
+        <a href="#experience" class="hover:text-white transition-colors">Experience</a>
+        <a href="#education"  class="hover:text-white transition-colors">Education</a>
+        <a href="mailto:samuelrb1@gmail.com"
+           class="px-4 py-2 rounded-full border border-emerald-500 text-emerald-400 hover:bg-emerald-500 hover:text-white transition-all">
+          Contact
+        </a>
+      </div>
+      <button id="menu-btn" class="md:hidden text-slate-400 hover:text-white">
+        <i class="fa fa-bars text-xl"></i>
+      </button>
     </div>
-  </header>
-  <div class="page-content">
-    <div>
-      <div class="profile-page">
-        <div class="wrapper">
-          <div class="page-header page-header-small" filter-color="green">
-            <div class="page-header-image" data-parallax="true" style="background-image: url('images/cc-bg-1.jpg');"></div>
-            <div class="container">
-              <div class="content-center">
-                <div class="cc-profile-image"><a href="#"><img src="images/perfil.jpg" alt="Image" /></a></div>
-                <div class="h2 title">Samuel Ramos Barroso</div>
-                <p class="category text-white">Full-Stack developer</p>
-              </div>
-            </div>
-            <div class="section">
-              <div class="container">
-                <div class="button-container">
-                  <a class="btn btn-default btn-round btn-lg btn-icon" href="https://github.com/Losnen" rel="tooltip" title="Mi perfil de Github"><i class="fa fa-github"></i></a>
-                  <a class="btn btn-default btn-round btn-lg btn-icon" href="https://www.linkedin.com/in/samuel-ramos-843463105/" rel="tooltip" title="Contacta conmigo en Linkedin"><i class="fa fa-linkedin"></i></a>
-                  <a class="btn btn-default btn-round btn-lg btn-icon" href="mailto:samuelrb1@gmail.com" rel="tooltip" title="Envíame un email"><i class="fa fa-envelope"></i></a>
-                </div>
-              </div>
-            </div>
-          </div>
+    <div id="mobile-menu" class="hidden md:hidden bg-slate-900 border-t border-slate-800 px-6 py-4 flex flex-col gap-4 text-sm font-medium">
+      <a href="#about"      class="text-slate-400 hover:text-white">About</a>
+      <a href="#skills"     class="text-slate-400 hover:text-white">Skills</a>
+      <a href="#experience" class="text-slate-400 hover:text-white">Experience</a>
+      <a href="#education"  class="text-slate-400 hover:text-white">Education</a>
+      <a href="mailto:samuelrb1@gmail.com" class="text-emerald-400 hover:text-emerald-300">Contact</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="min-h-screen flex items-center justify-center relative overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950"></div>
+    <div class="absolute inset-0" style="background: radial-gradient(ellipse at 75% 20%, rgba(16,185,129,0.07) 0%, transparent 60%)"></div>
+    <div class="absolute inset-0" style="background: radial-gradient(ellipse at 20% 80%, rgba(59,130,246,0.06) 0%, transparent 60%)"></div>
+
+    <div class="relative z-10 text-center px-6 max-w-4xl mx-auto">
+      <div class="mb-8 fade-up">
+        <div class="relative inline-block">
+          <img src="images/profile.jpg" alt="Samuel Ramos Barroso"
+               class="w-32 h-32 rounded-full object-cover border-4 border-slate-800 shadow-2xl mx-auto"
+               style="box-shadow: 0 0 0 3px rgba(16,185,129,0.3), 0 25px 50px rgba(0,0,0,0.5)">
         </div>
       </div>
-      <div class="section" id="about">
-        <div class="container">
-          <div class="card" data-aos="fade-up" data-aos-offset="10">
-            <div class="row">
-              <div class="col-lg-6 col-md-12">
-                <div class="card-body">
-                  <div class="h4 mt-0 title">Mi biografía en 10 segundos</div>
-                  <p>
-                    Ingeniero Informático con interés en el desarrollo web y móvil. Habilidades y aptitudes tanto para el front-end como el  back-end. 
-                  </p>
-                  <p>
-                    Entusiasta de la programación funcional, el paradigma OOP, de las buenas prácticas y patrones de diseño web así como de los lenguajes de programación como JavaScript.
-                  </p>  
-                  <p>
-                    Especial preocupación por el código limpio y mantenible. Buena disposición para trabajar en equipo además de ser un eficaz comunicador y poseer cualidades de liderazgo natural. 
-                  </p>
-                  <p>
-                    Capacidad analítica para crear soluciones eficientes a tareas complejas. Excelentes habilidades creativas para transformar e integrar ideas en soluciones innovadoras.
-                  </p>
-                </div>
-              </div>
-              <div class="col-lg-6 col-md-12">
-                <div class="card-body">
-                  <div class="h4 mt-0 title">Información básica</div>
-                  <div class="row mt-3">
-                    <div class="col-sm-4"><strong class="text-uppercase">Email:</strong></div>
-                    <div class="col-sm-8">samuelrb1@gmail.com</div>
-                  </div>
-                  <div class="row mt-3">
-                    <div class="col-sm-4"><strong class="text-uppercase">Móvil:</strong></div>
-                    <div class="col-sm-8">+34 662 690 107</div>
-                  </div>
-                  <div class="row mt-3">
-                    <div class="col-sm-4"><strong class="text-uppercase">Idiomas:</strong></div>
-                    <div class="col-sm-8">Español, Inglés</div>
-                  </div>
-                  <div class="row mt-3">
-                    <div class="col-sm-4"><strong class="text-uppercase">Intereses:</strong></div>
-                    <div class="col-sm-8">Informática, gaming, astronomía y animales.</div>
-                  </div>
-                  <div class="row mt-3">
-                    <div class="col-sm-4"><strong class="text-uppercase">Voluntariado:</strong></div>
-                    <div class="col-sm-8">Delegación de Alumnos de Ingeniería Informática</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+
+      <h1 class="text-5xl md:text-7xl font-extrabold mb-4 tracking-tight fade-up-2">
+        Samuel <span class="gradient-text">Ramos</span>
+      </h1>
+
+      <p class="text-xl md:text-2xl text-slate-300 font-light mb-3 fade-up-2">Staff Software Developer</p>
+
+      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-800/80 border border-slate-700 text-sm text-slate-300 mb-10 fade-up-2">
+        <span class="w-2 h-2 rounded-full bg-emerald-400" style="box-shadow: 0 0 6px rgba(16,185,129,0.8); animation: pulse 2s infinite"></span>
+        Enverus Ratedpower
       </div>
-      <div class="section" id="skill">
-        <div class="container">
-          <div class="h4 text-center mb-4 title">Habilidades y conocimientos</div>
-          <div class="card" data-aos="fade-up" data-aos-anchor-placement="top-bottom">
-            <div class="card-body">
-              <div class="row">
-                <div class="col-md-6">
-                  <div class="progress-container progress-primary"><span class="progress-badge">Javascript</span>
-                    <div class="progress">
-                      <div class="progress-bar progress-bar-primary" data-aos="progress-full" data-aos-offset="10"
-                        data-aos-duration="2000" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100"
-                        style="width: 100%;"></div><span class="progress-value">100%</span>
-                    </div>
-                  </div>
-                </div>
-                <div class="col-md-6">
-                  <div class="progress-container progress-primary"><span class="progress-badge">React</span>
-                    <div class="progress">
-                      <div class="progress-bar progress-bar-primary" data-aos="progress-full" data-aos-offset="10"
-                        data-aos-duration="2000" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100"
-                        style="width: 60%;"></div><span class="progress-value">60%</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="row">
-                <div class="col-md-6">
-                  <div class="progress-container progress-primary"><span class="progress-badge">Angular</span>
-                    <div class="progress">
-                      <div class="progress-bar progress-bar-primary" data-aos="progress-full" data-aos-offset="10"
-                        data-aos-duration="2000" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100"
-                        style="width: 60%;"></div><span class="progress-value">60%</span>
-                    </div>
-                  </div>
-                </div>
-                <div class="col-md-6">
-                  <div class="progress-container progress-primary"><span class="progress-badge">Ionic</span>
-                    <div class="progress">
-                      <div class="progress-bar progress-bar-primary" data-aos="progress-full" data-aos-offset="10"
-                        data-aos-duration="2000" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100"
-                        style="width: 60%;"></div><span class="progress-value">60%</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="row">
-                <div class="col-md-6">
-                  <div class="progress-container progress-primary"><span class="progress-badge">Redux</span>
-                    <div class="progress">
-                      <div class="progress-bar progress-bar-primary" data-aos="progress-full" data-aos-offset="10"
-                        data-aos-duration="2000" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100"
-                        style="width: 60%;"></div><span class="progress-value">60%</span>
-                    </div>
-                  </div>
-                </div>
-                <div class="col-md-6">
-                  <div class="progress-container progress-primary"><span class="progress-badge">React Native</span>
-                    <div class="progress">
-                      <div class="progress-bar progress-bar-primary" data-aos="progress-full" data-aos-offset="10"
-                        data-aos-duration="2000" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100"
-                        style="width: 30%;"></div><span class="progress-value">30%</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-3 fade-up-3">
+        <a href="https://github.com/Losnen" target="_blank" rel="noopener"
+           class="flex items-center gap-2 px-5 py-3 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-700 hover:border-slate-600 text-sm font-medium transition-all">
+          <i class="fa-brands fa-github"></i> GitHub
+        </a>
+        <a href="https://www.linkedin.com/in/samuel-ramos-barroso-843463105" target="_blank" rel="noopener"
+           class="flex items-center gap-2 px-5 py-3 rounded-full bg-blue-600 hover:bg-blue-500 text-sm font-medium transition-all">
+          <i class="fa-brands fa-linkedin"></i> LinkedIn
+        </a>
+        <a href="mailto:samuelrb1@gmail.com"
+           class="flex items-center gap-2 px-5 py-3 rounded-full bg-emerald-600 hover:bg-emerald-500 text-sm font-medium transition-all">
+          <i class="fa fa-envelope"></i> Email
+        </a>
       </div>
-      <div class="section" id="experience">
-        <div class="container cc-experience">
-          <div class="h4 text-center mb-4 title">Experiencia</div>
-          <div class="card">
-            <div class="row">
-              <div class="col-md-3 bg-primary" data-aos="fade-right" data-aos-offset="50" data-aos-duration="500">
-                <div class="card-body cc-experience-header">
-                  <p>Marzo 2018 - Mayo 2018</p>
-                  <div class="h5">Move Live Smart</div>
-                </div>
-              </div>
-              <div class="col-md-9" data-aos="fade-left" data-aos-offset="50" data-aos-duration="500">
-                <div class="card-body">
-                  <div class="h5">Prácticas Externas</div>
-                  <p>Desarrollo de una aplicación móvil para favorecer el estilo de vida saludable y el deporte, ofreciendo rutas y entrenamientos personalizados. Se desarrolló usando los Frameworks Ionic 3 y Angular 5 combinado con Firebase para el back-end de la aplicación.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="card">
-            <div class="row">
-              <div class="col-md-3 bg-primary" data-aos="fade-right" data-aos-offset="50" data-aos-duration="500">
-                <div class="card-body cc-experience-header">
-                  <p>Mayo 2018 - Actualidad</p>
-                  <div class="h5">Move Live Smart</div>
-                </div>
-              </div>
-              <div class="col-md-9" data-aos="fade-left" data-aos-offset="50" data-aos-duration="500">
-                <div class="card-body">
-                  <div class="h5">Becario: Full-Stack Developer</div>
-                  <p>Al finalizar el periodo de practicas, se le ofreció una beca de inserción laboral de la FGULL para continuar desarrollando la aplicación móvil y un portal de administración para manejar el contenido de la aplicación móvil.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="section">
-        <div class="container cc-education">
-          <div class="h4 text-center mb-4 title">Educación</div>
-          <div class="card">
-            <div class="row">
-              <div class="col-md-3 bg-primary" data-aos="fade-right" data-aos-offset="50" data-aos-duration="500">
-                <div class="card-body cc-education-header">
-                  <p>2013 - 2018</p>
-                  <div class="h5">Estudios Universitarios</div>
-                </div>
-              </div>
-              <div class="col-md-9" data-aos="fade-left" data-aos-offset="50" data-aos-duration="500">
-                <div class="card-body">
-                  <div class="h5">Grado en Ingeniería Informática</div>
-                  <p class="category">Universidad de La Laguna</p>
-                  <p> <strong>Itinerario Tecnologías de la Información:</strong> Desarrollo de Sistemas Informáticos, Laboratorio de Redes, Redes de Computadores, Seguridad en Sistemas Informáticos, Sistemas y Tecnologías Web, Tecnologías de la Información para las Organizaciones, Gestión del Conocimiento para las Organizaciones. </p>
-                  <p> 
-                    <strong>Trabajo Fin de Grado</strong>
-                    <a href="https://github.com/ULL-ESIT-GRADOII-TFG/samuel-ramos-tfg">
-                      CodeLab, A Tool to automate repository creation and access control, giving support to distribute starter code, collect assignments and evaluate the students work on GitHub.
-                    </a>
-                      Dirigido por Casiano Rodríguez León.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="card">
-            <div class="row">
-              <div class="col-md-3 bg-primary" data-aos="fade-right" data-aos-offset="50" data-aos-duration="500">
-                <div class="card-body cc-education-header">
-                  <div class="h5">Cursos y Formación</div>
-                </div>
-              </div>
-              <div class="col-md-9" data-aos="fade-left" data-aos-offset="50" data-aos-duration="500">
-                <div class="card-body">
-                    <div class="h5">Diseño web con CSS3 (Más de 25 horas) (Abril de 2016) </div>
-                    <div class="h5">Desarrollo web con HTML5 (Más de 25 horas) (Marzo de 2016)</div>
-                    <div class="h5">Programación web en JavaScript (Más de 25 horas) (Marzo de 2016)</div>
-                    <div class="h5">Curso de ReactJS (Más de 30 horas) (Julio de 2018)</div>
-                    <div class="h5">Curso de React y Redux (Más de 30 horas) (Septiembre de 2018)</div>
-                  </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="section" id="contact">
-          <div class="container cc-education">
-              <div class="h4 text-center mb-4 title">¿Qué estoy haciendo ahora?</div>
-              <div class="card">
-                <div class="row">
-                  <div class="col-md-3 bg-primary" data-aos="fade-right" data-aos-offset="50" data-aos-duration="500">
-                    <div class="card-body cc-education-header">
-                      <div class="h5">Actualidad</div>
-                    </div>
-                  </div>
-                  <div class="col-md-9" data-aos="fade-left" data-aos-offset="50" data-aos-duration="500">
-                    <div class="card-body">
-                      <div class="h5">Mejorando mi TFG usando React y Redux para practicar.</div>
-                      <div class="h5">Leyendo el libro Clean Code de Robert C. Martin.</div>
-                      <div class="h5">Preparando la ponencia sobre Clean Code para el CESINF 2018.</div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
+
+      <div class="mt-20">
+        <a href="#about" class="text-slate-600 hover:text-slate-400 transition-colors" style="animation: bounce 2s infinite">
+          <i class="fa fa-chevron-down text-lg"></i>
+        </a>
       </div>
     </div>
-  </div>
-  <footer class="footer">
-    <div class="container text-center">
-      <a class="cc-instagram btn btn-link " href="https://github.com/Losnen">
-        <i class="fa fa-github fa-2x " aria-hidden="true"></i>
-      </a>
-      <a class="cc-instagram btn btn-link" href="https://www.linkedin.com/in/samuel-ramos-843463105/">
-        <i class="fa fa-linkedin fa-2x "aria-hidden="true"></i>
-      </a>
-      <a class="cc-instagram btn btn-link" href="mailto:samuelrb1@gmail.com">
-        <i class="fa fa-envelope fa-2x" aria-hidden="true"></i>
-      </a>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="py-24 px-6">
+    <div class="max-w-6xl mx-auto">
+      <div class="grid md:grid-cols-2 gap-16 items-start">
+        <div>
+          <p class="text-sm font-semibold text-emerald-400 tracking-widest uppercase mb-3">About me</p>
+          <h2 class="text-3xl font-bold mb-6">Building robust software at scale</h2>
+          <div class="space-y-4 text-slate-400 leading-relaxed">
+            <p>Computer Engineer with a strong focus on backend development, cloud infrastructure, and distributed systems. I design and build microservices-based architectures that handle real-world scale.</p>
+            <p>I care deeply about clean, maintainable code, good engineering practices, and building systems that are observable, secure, and easy to operate.</p>
+            <p>Currently working as Staff Software Developer at <strong class="text-slate-200">Enverus Ratedpower</strong>, leading backend initiatives across a 20+ microservices platform powered by Java 21, Spring Boot 3, Kubernetes, and AWS.</p>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <div class="bg-slate-900 rounded-2xl p-5 border border-slate-800 space-y-3 text-sm">
+            <div class="flex items-center gap-3">
+              <i class="fa fa-map-marker-alt text-emerald-400 w-4 text-center"></i>
+              <span class="text-slate-400">Spain</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <i class="fa fa-language text-emerald-400 w-4 text-center"></i>
+              <span class="text-slate-400">Spanish (native) &middot; English (professional)</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <i class="fa fa-envelope text-emerald-400 w-4 text-center"></i>
+              <a href="mailto:samuelrb1@gmail.com" class="text-slate-400 hover:text-emerald-400 transition-colors">samuelrb1@gmail.com</a>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
-    <div class="h4 title text-center">Samuel Ramos Barroso</div>
-    <div class="text-center text-muted">
-      <p>&copy; Creative CV. All rights reserved.<br>Design - <a class="credit" href="https://templateflip.com" target="_blank">TemplateFlip</a></p>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="py-24 px-6 bg-slate-900/40">
+    <div class="max-w-6xl mx-auto">
+      <p class="text-sm font-semibold text-emerald-400 tracking-widest uppercase mb-3">Skills</p>
+      <h2 class="text-3xl font-bold mb-12">Tech stack</h2>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+
+        <!-- Backend -->
+        <div class="bg-slate-900 rounded-2xl p-6 border border-slate-800 card-hover">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-9 h-9 rounded-xl flex items-center justify-center" style="background: rgba(16,185,129,0.1)">
+              <i class="fa fa-server text-emerald-400 text-sm"></i>
+            </div>
+            <h3 class="font-semibold">Backend</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-tag">Java 21</span>
+            <span class="skill-tag">Spring Boot 3</span>
+            <span class="skill-tag">Spring Cloud</span>
+            <span class="skill-tag">Spring Security</span>
+            <span class="skill-tag">OAuth2 / JWT</span>
+            <span class="skill-tag">GraphQL (DGS)</span>
+            <span class="skill-tag">OpenFeign</span>
+            <span class="skill-tag">Spring Data JPA</span>
+            <span class="skill-tag">Liquibase</span>
+            <span class="skill-tag">MapStruct</span>
+            <span class="skill-tag">Gradle 8</span>
+          </div>
+        </div>
+
+        <!-- Data Stores -->
+        <div class="bg-slate-900 rounded-2xl p-6 border border-slate-800 card-hover">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-9 h-9 rounded-xl flex items-center justify-center" style="background: rgba(59,130,246,0.1)">
+              <i class="fa fa-database text-blue-400 text-sm"></i>
+            </div>
+            <h3 class="font-semibold">Data &amp; Messaging</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-tag">MySQL 8</span>
+            <span class="skill-tag">MongoDB</span>
+            <span class="skill-tag">Redis</span>
+            <span class="skill-tag">DynamoDB</span>
+            <span class="skill-tag">DocumentDB</span>
+            <span class="skill-tag">RabbitMQ</span>
+            <span class="skill-tag">Kafka</span>
+            <span class="skill-tag">AWS SQS / SNS</span>
+          </div>
+        </div>
+
+        <!-- AWS -->
+        <div class="bg-slate-900 rounded-2xl p-6 border border-slate-800 card-hover">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-9 h-9 rounded-xl flex items-center justify-center" style="background: rgba(249,115,22,0.1)">
+              <i class="fa-brands fa-aws text-orange-400 text-sm"></i>
+            </div>
+            <h3 class="font-semibold">Cloud (AWS)</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-tag">EKS</span>
+            <span class="skill-tag">RDS</span>
+            <span class="skill-tag">S3</span>
+            <span class="skill-tag">CloudFront</span>
+            <span class="skill-tag">Lambda</span>
+            <span class="skill-tag">EventBridge</span>
+            <span class="skill-tag">SES</span>
+            <span class="skill-tag">Secrets Manager</span>
+            <span class="skill-tag">ElastiCache</span>
+            <span class="skill-tag">ECR</span>
+            <span class="skill-tag">Route 53</span>
+            <span class="skill-tag">IAM / KMS</span>
+            <span class="skill-tag">CloudWatch</span>
+          </div>
+        </div>
+
+        <!-- DevOps -->
+        <div class="bg-slate-900 rounded-2xl p-6 border border-slate-800 card-hover">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-9 h-9 rounded-xl flex items-center justify-center" style="background: rgba(168,85,247,0.1)">
+              <i class="fa fa-cogs text-purple-400 text-sm"></i>
+            </div>
+            <h3 class="font-semibold">DevOps &amp; Infra</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-tag">Kubernetes (EKS)</span>
+            <span class="skill-tag">Docker</span>
+            <span class="skill-tag">Terraform</span>
+            <span class="skill-tag">Helm 3</span>
+            <span class="skill-tag">ArgoCD</span>
+            <span class="skill-tag">Tilt</span>
+            <span class="skill-tag">GitHub Actions</span>
+            <span class="skill-tag">Semantic Release</span>
+            <span class="skill-tag">Minikube</span>
+          </div>
+        </div>
+
+        <!-- Testing -->
+        <div class="bg-slate-900 rounded-2xl p-6 border border-slate-800 card-hover">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-9 h-9 rounded-xl flex items-center justify-center" style="background: rgba(20,184,166,0.1)">
+              <i class="fa fa-flask text-teal-400 text-sm"></i>
+            </div>
+            <h3 class="font-semibold">Testing</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-tag">JUnit 5</span>
+            <span class="skill-tag">Mockito</span>
+            <span class="skill-tag">AssertJ</span>
+            <span class="skill-tag">Testcontainers</span>
+            <span class="skill-tag">WireMock</span>
+            <span class="skill-tag">Pact</span>
+            <span class="skill-tag">Cypress</span>
+            <span class="skill-tag">RestAssured</span>
+            <span class="skill-tag">JaCoCo</span>
+          </div>
+        </div>
+
+        <!-- Quality & Observability -->
+        <div class="bg-slate-900 rounded-2xl p-6 border border-slate-800 card-hover">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-9 h-9 rounded-xl flex items-center justify-center" style="background: rgba(239,68,68,0.1)">
+              <i class="fa fa-shield-halved text-red-400 text-sm"></i>
+            </div>
+            <h3 class="font-semibold">Quality &amp; Observability</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-tag">OpenTelemetry</span>
+            <span class="skill-tag">Prometheus</span>
+            <span class="skill-tag">Micrometer</span>
+            <span class="skill-tag">SonarCloud</span>
+            <span class="skill-tag">Snyk</span>
+            <span class="skill-tag">Auth0</span>
+            <span class="skill-tag">LaunchDarkly</span>
+            <span class="skill-tag">GitGuardian</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience" class="py-24 px-6">
+    <div class="max-w-6xl mx-auto">
+      <p class="text-sm font-semibold text-emerald-400 tracking-widest uppercase mb-3">Career</p>
+      <h2 class="text-3xl font-bold mb-12">Experience</h2>
+
+      <div class="space-y-5">
+
+        <div class="bg-slate-900 rounded-2xl p-6 border border-slate-800 card-hover">
+          <div class="flex flex-wrap items-start justify-between gap-4 mb-4">
+            <div>
+              <h3 class="text-lg font-semibold">Staff Software Developer</h3>
+              <p class="text-emerald-400 font-medium mt-0.5">Enverus Ratedpower</p>
+            </div>
+            <span class="px-3 py-1 rounded-full text-sm font-medium" style="background: rgba(16,185,129,0.1); border: 1px solid rgba(16,185,129,0.25); color: rgb(52,211,153);">
+              Current
+            </span>
+          </div>
+          <p class="text-slate-400 leading-relaxed text-sm">
+            Leading backend development across a large-scale microservices platform (20+ services) built with Java 21 and Spring Boot 3. Responsible for cloud infrastructure on AWS (EKS, RDS, S3, Lambda, and more), GitOps workflows with ArgoCD, Infrastructure as Code with Terraform, and CI/CD pipelines using GitHub Actions with custom actions for builds, deployments, and security scanning.
+          </p>
+          <div class="flex flex-wrap gap-2 mt-4">
+            <span class="skill-tag-sm">Java 21</span>
+            <span class="skill-tag-sm">Spring Boot 3</span>
+            <span class="skill-tag-sm">Kubernetes</span>
+            <span class="skill-tag-sm">AWS</span>
+            <span class="skill-tag-sm">Terraform</span>
+            <span class="skill-tag-sm">ArgoCD</span>
+            <span class="skill-tag-sm">GitHub Actions</span>
+          </div>
+        </div>
+
+        <div class="bg-slate-900 rounded-2xl p-6 border border-slate-800 card-hover">
+          <div class="flex flex-wrap items-start justify-between gap-4 mb-4">
+            <div>
+              <h3 class="text-lg font-semibold">Full-Stack Developer</h3>
+              <p class="text-blue-400 font-medium mt-0.5">BITBOX — IT IKEA Spanish Islands</p>
+            </div>
+            <span class="px-3 py-1 rounded-full text-sm bg-slate-800 border border-slate-700 text-slate-400">Dec 2018 – Jul 2021</span>
+          </div>
+          <p class="text-slate-400 leading-relaxed text-sm">
+            Hired for an employee and user management project for IKEA across the Spanish Islands and the Caribbean, serving over 3,000 active users. Built a microservices architecture covering employee data, payroll, hiring management, location and transfers, schedules, time tracking, and user administration. The platform also included an employee-facing portal for viewing payslips, schedules, news, and managing holidays. Acted as tech lead within the team.
+          </p>
+          <div class="flex flex-wrap gap-2 mt-4">
+            <span class="skill-tag-sm">Java</span>
+            <span class="skill-tag-sm">Spring Boot</span>
+            <span class="skill-tag-sm">JPA</span>
+            <span class="skill-tag-sm">SQL</span>
+            <span class="skill-tag-sm">CouchDB</span>
+            <span class="skill-tag-sm">Elasticsearch</span>
+            <span class="skill-tag-sm">React</span>
+            <span class="skill-tag-sm">Redux</span>
+            <span class="skill-tag-sm">LDAP</span>
+          </div>
+        </div>
+
+        <div class="bg-slate-900 rounded-2xl p-6 border border-slate-800 card-hover">
+          <div class="flex flex-wrap items-start justify-between gap-4 mb-4">
+            <div>
+              <h3 class="text-lg font-semibold">Full-Stack Developer</h3>
+              <p class="text-blue-400 font-medium mt-0.5">Move Live Smart</p>
+            </div>
+            <span class="px-3 py-1 rounded-full text-sm bg-slate-800 border border-slate-700 text-slate-400">2018</span>
+          </div>
+          <p class="text-slate-400 leading-relaxed text-sm">
+            Developed a mobile application to promote a healthy lifestyle and sports, offering personalized routes and training plans. Built with Ionic 3, Angular 5, and Firebase. After the internship, continued building the mobile app and an administration portal to manage its content.
+          </p>
+          <div class="flex flex-wrap gap-2 mt-4">
+            <span class="skill-tag-sm">Ionic</span>
+            <span class="skill-tag-sm">Angular</span>
+            <span class="skill-tag-sm">Firebase</span>
+            <span class="skill-tag-sm">TypeScript</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education" class="py-24 px-6 bg-slate-900/40">
+    <div class="max-w-6xl mx-auto">
+      <p class="text-sm font-semibold text-emerald-400 tracking-widest uppercase mb-3">Background</p>
+      <h2 class="text-3xl font-bold mb-12">Education</h2>
+
+      <div class="bg-slate-900 rounded-2xl p-6 border border-slate-800">
+        <div class="flex flex-wrap items-start justify-between gap-4 mb-4">
+          <div>
+            <h3 class="text-lg font-semibold">BSc Computer Engineering</h3>
+            <p class="text-blue-400 font-medium mt-0.5">Universidad de La Laguna</p>
+          </div>
+          <span class="px-3 py-1 rounded-full text-sm bg-slate-800 border border-slate-700 text-slate-400">2013 – 2018</span>
+        </div>
+        <p class="text-slate-400 text-sm leading-relaxed mb-4">
+          Specialization in Information Technologies: distributed systems, web technologies, network security, and knowledge management for organizations.
+        </p>
+        <div class="bg-slate-800/60 rounded-xl p-4 border border-slate-700/60">
+          <p class="text-sm text-slate-400">
+            <strong class="text-slate-200">Bachelor's Thesis —</strong>
+            <a href="https://github.com/ULL-ESIT-GRADOII-TFG/samuel-ramos-tfg" target="_blank" rel="noopener"
+               class="text-emerald-400 hover:text-emerald-300 transition-colors ml-1">
+              CodeLab: A tool to automate repository creation and access control on GitHub, supporting starter code distribution, assignment collection, and student evaluation.
+            </a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="py-12 px-6 border-t border-slate-800/60">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+      <p class="text-slate-600 text-sm">&copy; 2026 Samuel Ramos Barroso</p>
+      <div class="flex items-center gap-5">
+        <a href="https://github.com/Losnen" target="_blank" rel="noopener"
+           class="text-slate-500 hover:text-white transition-colors text-xl">
+          <i class="fa-brands fa-github"></i>
+        </a>
+        <a href="https://www.linkedin.com/in/samuel-ramos-barroso-843463105" target="_blank" rel="noopener"
+           class="text-slate-500 hover:text-blue-400 transition-colors text-xl">
+          <i class="fa-brands fa-linkedin"></i>
+        </a>
+        <a href="mailto:samuelrb1@gmail.com"
+           class="text-slate-500 hover:text-emerald-400 transition-colors text-xl">
+          <i class="fa fa-envelope"></i>
+        </a>
+      </div>
     </div>
   </footer>
-  <script src="js/core/jquery.3.2.1.min.js"></script>
-  <script src="js/core/popper.min.js"></script>
-  <script src="js/core/bootstrap.min.js"></script>
-  <script src="js/now-ui-kit.js?v=1.1.0"></script>
-  <script src="js/aos.js"></script>
-  <script src="scripts/main.js"></script>
-</body>
 
+  <script>
+    // Navbar: transparent → solid on scroll
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 60) {
+        navbar.style.background = 'rgba(2,6,23,0.92)';
+        navbar.style.backdropFilter = 'blur(12px)';
+        navbar.style.borderBottom = '1px solid rgba(30,41,59,0.8)';
+      } else {
+        navbar.style.background = '';
+        navbar.style.backdropFilter = '';
+        navbar.style.borderBottom = '';
+      }
+    });
+
+    // Mobile menu toggle
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+    // Intersection Observer for scroll-triggered fade-up on cards
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.card-hover').forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(20px)';
+      el.style.transition = 'opacity 0.5s ease, transform 0.5s ease, box-shadow 0.2s ease';
+      observer.observe(el);
+    });
+  </script>
+</body>
 </html>
