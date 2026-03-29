@@ -1,6 +1,6 @@
 # losnen.github.io
 
-Personal portfolio site — [losnen.github.io](https://losnen.github.io)
+Personal portfolio site — [samuelrb14.github.io](https://samuelrb14.github.io)
 
 ## Stack
 
